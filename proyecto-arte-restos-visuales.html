@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="theme-color" content="#804e73"/>
+<title>Restos visuales — Paco-C</title>
+<meta name="description" content="Serie de Paco-C que interviene fotografías desenfocadas con pintura, hilos y telas para explorar la percepción y la abstracción de las formas naturales."/>
+<link rel="canonical" href="https://paco-c.com/proyecto-arte-restos-visuales.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Paco-C"/>
+<meta property="og:locale" content="es_ES"/>
+<meta property="og:title" content="Restos visuales — Paco-C"/>
+<meta property="og:description" content="Serie de Paco-C que interviene fotografías desenfocadas con pintura, hilos y telas para explorar la percepción y la abstracción de las formas naturales."/>
+<meta property="og:url" content="https://paco-c.com/proyecto-arte-restos-visuales.html"/>
+<meta property="og:image" content="https://paco-c.com/img/og/og-restos-visuales.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Restos visuales, de Paco-C"/>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-700.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin/>
+<link href="fonts/fuentes.css" rel="stylesheet"/>
+<link rel="stylesheet" href="css/tailwind.css"/>
+<link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+<link rel="shortcut icon" href="favicon/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="paco-c.com" />
+<link rel="manifest" href="favicon/site.webmanifest" />
+
+<style>
+        body { background-color: #F4F1EE; color: #2D2926; margin: 0; }
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined', sans-serif;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .canvas-texture {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+        body {
+          min-height: max(884px, 100dvh);
+        }
+        .museum-shadow {
+            box-shadow: 0 4px 24px -4px rgba(45, 41, 38, 0.08);
+        }
+        img { -webkit-user-drag: none; user-select: none; -moz-user-select: none; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #804e73; outline-offset: 2px; border-radius: 4px; }
+    </style>
+<link rel="stylesheet" href="accesibilidad-styles.css">
+<!-- twitter-cards -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Restos visuales — Paco-C"/>
+<meta name="twitter:description" content="Serie de Paco-C que interviene fotografías desenfocadas con pintura, hilos y telas para explorar la percepción y la abstracción de las formas naturales."/>
+<meta name="twitter:image" content="https://paco-c.com/img/og/og-restos-visuales.jpg"/>
+<meta name="twitter:image:alt" content="Restos visuales, de Paco-C"/>
+<!-- /twitter-cards -->
+<!-- json-ld -->
+<script type="application/ld+json">
+{
+    "@context":  "https://schema.org",
+    "@graph":  [
+                   {
+                       "@type":  "WebSite",
+                       "@id":  "https://paco-c.com/#website",
+                       "url":  "https://paco-c.com/",
+                       "name":  "Paco-C",
+                       "description":  "Portfolio de Paco-C, diseñadora UX/UI y artista visual: casos de estudio de producto digital y obra plástica donde el análisis se une a la sensibilidad.",
+                       "inLanguage":  "es",
+                       "publisher":  {
+                                         "@id":  "https://paco-c.com/#person"
+                                     }
+                   },
+                   {
+                       "@type":  "Person",
+                       "@id":  "https://paco-c.com/#person",
+                       "name":  "Eulalia Paco",
+                       "alternateName":  "Paco-C",
+                       "url":  "https://paco-c.com/sobre-mi.html",
+                       "image":  "https://paco-c.com/img/bio/bio-imagen.jpg",
+                       "jobTitle":  "Diseñadora UX/UI y artista visual",
+                       "description":  "Eulalia Paco (Paco-C), diseñadora UX/UI con formación en Bellas Artes: pensamiento analítico y sensibilidad artística en productos digitales accesibles.",
+                       "knowsAbout":  [
+                                          "Diseño UX",
+                                          "Diseño UI",
+                                          "Accesibilidad web",
+                                          "Arte visual",
+                                          "Pintura"
+                                      ],
+                       "sameAs":  [
+                                      "https://www.linkedin.com/in/eulalia-paco-c%C3%A1novas-2ba2a8170/"
+                                  ],
+                       "address":  {
+                                       "@type":  "PostalAddress",
+                                       "addressLocality":  "Murcia",
+                                       "addressCountry":  "ES"
+                                   }
+                   },
+                   {
+                       "@type":  "ProfessionalService",
+                       "@id":  "https://paco-c.com/#service",
+                       "name":  "Paco-C",
+                       "description":  "Diseño de productos digitales y creación de obra plástica: UX/UI, accesibilidad y arte visual.",
+                       "url":  "https://paco-c.com/",
+                       "image":  "https://paco-c.com/img/assets/og-paco-c.jpg",
+                       "email":  "eulaliapaco@gmail.com",
+                       "founder":  {
+                                       "@id":  "https://paco-c.com/#person"
+                                   },
+                       "areaServed":  {
+                                          "@type":  "City",
+                                          "name":  "Murcia"
+                                      },
+                       "address":  {
+                                       "@type":  "PostalAddress",
+                                       "addressLocality":  "Murcia",
+                                       "addressCountry":  "ES"
+                                   },
+                       "sameAs":  [
+                                      "https://www.linkedin.com/in/eulalia-paco-c%C3%A1novas-2ba2a8170/"
+                                  ]
+                   },
+                   {
+                       "@type":  "CreativeWork",
+                       "@id":  "https://paco-c.com/proyecto-arte-restos-visuales.html#webpage",
+                       "url":  "https://paco-c.com/proyecto-arte-restos-visuales.html",
+                       "name":  "Restos visuales",
+                       "description":  "Serie de Paco-C que interviene fotografías desenfocadas con pintura, hilos y telas para explorar la percepción y la abstracción de las formas naturales.",
+                       "inLanguage":  "es",
+                       "isPartOf":  {
+                                        "@id":  "https://paco-c.com/#website"
+                                    },
+                       "image":  "https://paco-c.com/img/og/og-restos-visuales.jpg",
+                       "creator":  {
+                                       "@id":  "https://paco-c.com/#person"
+                                   },
+                       "genre":  "Arte visual",
+                       "breadcrumb":  {
+                                          "@id":  "https://paco-c.com/proyecto-arte-restos-visuales.html#breadcrumb"
+                                      }
+                   },
+                   {
+                       "@type":  "BreadcrumbList",
+                       "@id":  "https://paco-c.com/proyecto-arte-restos-visuales.html#breadcrumb",
+                       "itemListElement":  [
+                                               {
+                                                   "@type":  "ListItem",
+                                                   "position":  1,
+                                                   "name":  "Inicio",
+                                                   "item":  "https://paco-c.com/"
+                                               },
+                                               {
+                                                   "@type":  "ListItem",
+                                                   "position":  2,
+                                                   "name":  "Obras",
+                                                   "item":  "https://paco-c.com/proyectos-artisticos.html"
+                                               },
+                                               {
+                                                   "@type":  "ListItem",
+                                                   "position":  3,
+                                                   "name":  "Restos visuales",
+                                                   "item":  "https://paco-c.com/proyecto-arte-restos-visuales.html"
+                                               }
+                                           ]
+                   }
+               ]
+}
+</script>
+<!-- /json-ld -->
+<script>
+(function(){
+  window.addEventListener('pagereveal', function(e){
+    if (e.viewTransition) {
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          e.viewTransition.skipTransition();
+          return;
+        }
+      } catch(err) {}
+      try {
+        document.fonts.load('300 18px Inter');
+        document.fonts.load('400 18px Inter');
+        document.fonts.load('700 18px Atkinson Hyperlegible');
+        document.fonts.load('400 18px Atkinson Hyperlegible');
+      } catch(err) {}
+      return Promise.race([
+        document.fonts.ready,
+        new Promise(function(res){ setTimeout(res, 800); })
+      ]);
+    }
+  });
+})();
+</script>
+</head>
+<body class="font-body-md selection:bg-primary-container selection:text-white">
+<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary text-white px-4 py-2 rounded z-[100]">Saltar al contenido principal</a>
+<header class="bg-stone-50/90 backdrop-blur-md dark:bg-stone-950/90 fixed top-0 w-full z-50 border-b border-stone-200 dark:border-stone-800">
+<nav aria-label="Navegación principal" class="flex justify-between items-center px-8 md:px-12 py-6 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-4">
+<a href="index.html" class="flex items-center gap-2 text-lg font-['Inter'] font-bold tracking-[0.2em] text-stone-900 dark:text-stone-50 hover:text-primary focus:text-primary focus:outline-none transition-colors whitespace-nowrap"><img alt="" aria-hidden="true" class="h-12 w-auto" width="48" height="48" src="img/assets/logo.svg"/>PACO-C</a>
+<button class="lg:hidden p-2 text-stone-900 dark:text-stone-50 focus:outline-none focus:ring-2 focus:ring-primary" id="menu_btn" aria-controls="mobile_menu" aria-expanded="false" onclick="document.getElementById('mobile_menu').classList.remove('hidden')" aria-label="Abrir menú">
+<span class="material-symbols-outlined" aria-hidden="true">menu</span>
+</button>
+</div>
+<div class="hidden lg:flex items-center gap-10 overflow-x-auto shrink-0 font-['Public_Sans'] font-normal tracking-wide">
+<a class="text-stone-600 dark:text-stone-400 hover:text-primary dark:hover:text-primary hover-engrosar transition-colors whitespace-nowrap" href="index.html">Inicio</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-primary dark:hover:text-primary hover-engrosar transition-colors whitespace-nowrap" href="proyectos-ux.html">Proyectos UX</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-primary dark:hover:text-primary hover-engrosar transition-colors whitespace-nowrap" href="sobre-mi.html">Sobre mí</a>
+<a class="text-fuchsia-700 dark:text-fuchsia-400 font-semibold border-b border-fuchsia-700 hover:text-primary dark:hover:text-primary hover-engrosar transition-colors whitespace-nowrap" aria-current="page" href="proyectos-artisticos.html">Obras</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-primary dark:hover:text-primary hover-engrosar transition-colors whitespace-nowrap" href="contacto.html">Contacto</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-primary dark:hover:text-primary hover-engrosar transition-colors whitespace-nowrap" href="accesibilidad.html">Accesibilidad</a>
+</div>
+</nav>
+</header>
+<div class="hidden fixed inset-0 z-[60]" id="mobile_menu">
+<div class="absolute inset-0 bg-black/50" onclick="this.parentElement.classList.add('hidden')"></div>
+<div class="relative ml-auto w-72 h-full bg-stone-50 shadow-2xl flex flex-col overflow-y-auto">
+<div class="flex items-center justify-between px-6 py-5 border-b border-stone-200">
+<span class="flex items-center gap-2 text-lg font-bold tracking-[0.2em] text-stone-900"><img alt="" aria-hidden="true" class="h-11 w-auto" width="44" height="44" src="img/assets/logo.svg"/>PACO-C</span>
+<button class="p-2 text-stone-900 focus:outline-none focus:ring-2 focus:ring-primary" onclick="this.closest('#mobile_menu').classList.add('hidden')" aria-label="Cerrar menú">
+<span class="material-symbols-outlined" aria-hidden="true">close</span>
+</button>
+</div>
+<nav aria-label="Navegación principal" class="flex flex-col px-6 pt-6 gap-6 font-['Public_Sans'] font-normal tracking-wide text-lg">
+<a class="text-stone-600 hover:text-primary hover-engrosar transition-colors" href="index.html">Inicio</a>
+<a class="text-stone-600 hover:text-primary hover-engrosar transition-colors" href="proyectos-ux.html">Proyectos UX</a>
+<a class="text-stone-600 hover:text-primary hover-engrosar transition-colors" href="sobre-mi.html">Sobre mí</a>
+<a class="text-fuchsia-700 font-semibold border-l-4 border-fuchsia-700 pl-4" aria-current="page" href="proyectos-artisticos.html">Obras</a>
+<a class="text-stone-600 hover:text-primary hover-engrosar transition-colors" href="contacto.html">Contacto</a>
+<a class="text-stone-600 hover:text-primary hover-engrosar transition-colors" href="accesibilidad.html">Accesibilidad</a>
+<div class="border-t border-stone-200 my-4"></div>
+<a class="text-stone-500 hover:text-primary hover-engrosar transition-colors text-sm" href="politica-de-privacidad.html">Política de privacidad</a>
+<a class="text-stone-500 hover:text-primary hover-engrosar transition-colors text-sm" href="aviso-legal.html">Aviso legal</a>
+</nav>
+</div>
+</div>
+<main id="main-content" tabindex="-1">
+<section class="relative px-8 md:px-12 max-w-[1440px] mx-auto pt-24 md:pt-32 pb-8 overflow-hidden">
+<div class="absolute inset-0 canvas-texture z-20"></div>
+<div class="relative z-10 max-w-5xl">
+<span class="font-label-md text-primary tracking-[0.2em] uppercase mb-6 block">Proyecto fotográfico experimental</span>
+<h1 class="font-h1 text-h1 text-text-primary mb-8 tracking-tight leading-[1.05]">
+                Restos vi&shy;sua&shy;les
+</h1>
+<p class="font-body-lg text-body-lg text-text-secondary leading-relaxed max-w-3xl">
+                    Restos visuales reúne una serie de obras de pequeño formato que exploran las formas naturales y la abstracción a través de la experimentación visual y material. La fotografía actúa como punto de partida para un proceso de transformación en el que la pintura, los hilos y las telas se incorporan a la imagen, alterando su apariencia y generando nuevas relaciones entre forma, textura y percepción. El resultado son composiciones híbridas que se alejan de la representación literal para adentrarse en un universo entre lo real y lo imaginario.
+                </p>
+</div>
+</section>
+<section class="px-8 md:px-12 lg:px-20 max-w-[1440px] mx-auto pt-4 pb-16">
+<div class="max-w-5xl">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<div class="aspect-[4/3] overflow-hidden rounded-lg museum-shadow"><img alt="Restos visuales: obra experimental, pieza 1 de 10" class="w-full h-full object-cover" loading="lazy" src="img/proyect/proyectos-arte/restos-visuales/restos-01.jpg" width="1000" height="682" decoding="async"/></div>
+<div class="aspect-[4/3] overflow-hidden rounded-lg museum-shadow"><img alt="Restos visuales: obra experimental, pieza 2 de 10" class="w-full h-full object-cover" loading="lazy" src="img/proyect/proyectos-arte/restos-visuales/restos-02.jpg" width="1000" height="658" decoding="async"/></div>
+<div class="aspect-[4/3] overflow-hidden rounded-lg museum-shadow"><img alt="Restos visuales: obra experimental, pieza 3 de 10" class="w-full h-full object-cover" loading="lazy" src="img/proyect/proyectos-arte/restos-visuales/restos-03.jpg" width="1000" height="659" decoding="async"/></div>
+<div class="aspect-[4/3] overflow-hidden rounded-lg museum-shadow"><img alt="Restos visuales: obra experimental, pieza 4 de 10" class="w-full h-full object-cover" loading="lazy" src="img/proyect/proyectos-arte/restos-visuales/restos-04.jpg" width="1000" height="679" decoding="async"/></div>
+<div class="aspect-[4/3] overflow-hidden rounded-lg museum-shadow"><img alt="Restos visuales: obra experimental, pieza 5 de 10" class="w-full h-full object-cover" loading="lazy" src="img/proyect/proyectos-arte/restos-visuales/restos-05.jpg" width="1000" height="745" decoding="async"/></div>
+<div class="aspect-[4/3] overflow-hidden rounded-lg museum-shadow"><img alt="Restos visuales: obra experimental, pieza 6 de 10" class="w-full h-full object-cover" loading="lazy" src="img/proyect/proyectos-arte/restos-visuales/restos-06.jpg" width="1000" height="737" decoding="async"/></div>
+<div class="aspect-[4/3] overflow-hidden rounded-lg museum-shadow"><img alt="Restos visuales: obra experimental, pieza 7 de 10" class="w-full h-full object-cover" loading="lazy" src="img/proyect/proyectos-arte/restos-visuales/restos-07.jpg" width="1000" height="737" decoding="async"/></div>
+<div class="aspect-[4/3] overflow-hidden rounded-lg museum-shadow"><img alt="Restos visuales: obra experimental, pieza 8 de 10" class="w-full h-full object-cover" loading="lazy" src="img/proyect/proyectos-arte/restos-visuales/restos-08.jpg" width="1000" height="670" decoding="async"/></div>
+<div class="aspect-[4/3] overflow-hidden rounded-lg museum-shadow"><img alt="Restos visuales: obra experimental, pieza 9 de 10" class="w-full h-full object-cover" loading="lazy" src="img/proyect/proyectos-arte/restos-visuales/restos-09.jpg" width="1000" height="485" decoding="async"/></div>
+<div class="aspect-[4/3] overflow-hidden rounded-lg museum-shadow"><img alt="Restos visuales: obra experimental, pieza 10 de 10" class="w-full h-full object-cover" loading="lazy" src="img/proyect/proyectos-arte/restos-visuales/restos-010.jpg" width="1000" height="485" decoding="async"/></div>
+</div>
+</div>
+</section>
+<section class="px-8 md:px-12 lg:px-20 max-w-[1440px] mx-auto py-16 bg-white">
+<div class="max-w-5xl">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+<div>
+<h2 class="font-h2 text-h2 text-text-primary mb-6">Contexto</h2>
+<p class="font-body-lg text-body-lg text-text-primary leading-relaxed mb-6">
+                    El proyecto parte de la experiencia visual propia para investigar cómo la percepción condiciona la construcción de las imágenes. Las fotografías, deliberadamente desenfocadas, evocan una visión alterada por la miopía y la luxación, alejándose de una representación nítida de la realidad.
+                </p>
+<p class="font-body-lg text-body-lg text-text-primary leading-relaxed">
+                    Mediante la intervención pictórica y la incorporación de elementos textiles, las imágenes se construyen y deconstruyen, transformando sus formas y significados. La superposición de técnicas y materiales genera un lenguaje visual híbrido, en el que las texturas, las transparencias y las formas orgánicas conducen hacia un universo onírico y abstracto. La imagen deja de ser una representación cerrada para convertirse en un espacio de experimentación donde fotografía, pintura y materia dialogan entre sí.
+                </p>
+</div>
+<div>
+<h2 class="font-h2 text-h2 text-text-primary mb-6">Ficha técnica</h2>
+<div class="space-y-4">
+<div class="border-b border-surface-card pb-4">
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest block mb-1">Técnica</span>
+<p class="font-body-md text-text-primary">Fotografía intervenida</p>
+</div>
+<div class="border-b border-surface-card pb-4">
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest block mb-1">Materiales</span>
+<p class="font-body-md text-text-primary">Fotografías, pintura acrílica, telas e hilo</p>
+</div>
+<div class="border-b border-surface-card pb-4">
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest block mb-1">Dimensiones</span>
+<p class="font-body-md text-text-primary">14,8 × 21 cm</p>
+</div>
+<div class="border-b border-surface-card pb-4">
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest block mb-1">Año</span>
+<p class="font-body-md text-text-primary">2018</p>
+</div>
+<div>
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest block mb-1">Estado</span>
+<p class="font-body-md text-text-primary">Disponible para adquisición</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<nav class="max-w-7xl mx-auto px-8 md:px-12 flex justify-between items-center py-16">
+<a class="group flex items-center gap-4" href="proyecto-arte-construccion-imagen.html">
+<div class="w-12 h-12 flex items-center justify-center border border-outline-variant group-hover:border-primary group-hover:bg-primary/10 group-active:bg-primary/20 transition-colors rounded-lg">
+<span class="material-symbols-outlined text-text-primary group-hover:text-primary" aria-hidden="true">chevron_left</span>
+</div>
+<span class="sm:hidden font-label-md palabra-movil text-text-primary" aria-hidden="true">Anterior</span>
+<div class="sr-only sm:not-sr-only sm:block">
+<span class="font-label-md text-[10px] text-text-primary uppercase tracking-widest block">Anterior</span>
+<span class="font-h3 text-body-lg font-bold text-text-primary">La construcción de la imagen</span>
+</div>
+</a>
+<a class="group flex items-center gap-4 text-right" href="proyecto-arte-fragmentos-paisaje-inerte.html">
+<div class="sr-only sm:not-sr-only sm:block">
+<span class="font-label-md text-[10px] text-text-primary uppercase tracking-widest block">Siguiente</span>
+<span class="font-h3 text-body-lg font-bold text-text-primary">Fragmentos del paisaje inerte</span>
+</div>
+<span class="sm:hidden font-label-md palabra-movil text-text-primary" aria-hidden="true">Siguiente</span>
+<div class="w-12 h-12 flex items-center justify-center border border-outline-variant group-hover:border-primary group-hover:bg-primary/10 group-active:bg-primary/20 transition-colors rounded-lg">
+<span class="material-symbols-outlined text-text-primary group-hover:text-primary" aria-hidden="true">chevron_right</span>
+</div>
+</a>
+</nav>
+</main>
+<footer class="bg-stone-50 dark:bg-stone-950 border-t border-stone-200 dark:border-stone-800">
+<div class="max-w-[1440px] mx-auto py-16 px-8 md:px-12 text-center">
+<div class="flex flex-wrap justify-center items-center gap-4 text-sm font-['Public_Sans'] tracking-wide text-stone-600 dark:text-stone-400 mb-8">
+<a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="index.html">Inicio</a><span aria-hidden="true">|</span><a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="proyectos-ux.html">Proyectos UX</a><span aria-hidden="true">|</span><a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="sobre-mi.html">Sobre mí</a><span aria-hidden="true">|</span><a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="proyectos-artisticos.html">Obras</a><span aria-hidden="true">|</span><a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="contacto.html">Contacto</a><span aria-hidden="true">|</span><a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="accesibilidad.html">Accesibilidad</a><span aria-hidden="true">|</span><a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="politica-de-privacidad.html">Política de privacidad</a><span aria-hidden="true">|</span><a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="aviso-legal.html">Aviso legal</a>
+</div>
+<div class="text-sm font-['Public_Sans'] tracking-wide text-stone-600 dark:text-stone-400">PACO-C © 2026. Todos los derechos reservados.</div>
+</div>
+</footer>
+
+<script>(function(){if(localStorage.getItem("accesibilidad-font")==="2"){document.documentElement.classList.add("texto-grande")}})();</script>
+<script>document.addEventListener('contextmenu',function(e){if(e.target.tagName==='IMG')e.preventDefault()})</script>
+<script>
+(function(){
+  function applyStored(){
+    const contrast = localStorage.getItem('accesibilidad-contrast') === 'true';
+    const motion = localStorage.getItem('accesibilidad-motion') === 'true';
+    if (contrast) document.body.classList.add('high-contrast');
+    if (motion) document.body.classList.add('reduce-motion');
+  }
+  applyStored();
+})();
+</script>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="Volver al principio de la página" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+(function(){
+  var btn = document.getElementById('back-to-top');
+  if (!btn) return;
+  var h1 = document.querySelector('h1');
+  function update(){
+    var show = window.pageYOffset > Math.max(600, window.innerHeight * 0.75);
+    btn.classList.toggle('is-visible', show);
+    if (show) btn.hidden = false;
+  }
+  btn.hidden = false;
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  document.addEventListener('visibilitychange', update);
+  btn.addEventListener('click', function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('reduce-motion');
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (h1) {
+      if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
+      h1.focus({ preventScroll: true });
+    }
+  });
+})();
+</script>
+<script>
+(function(){
+  var m = document.getElementById('mobile_menu');
+  if(!m) return;
+  var btn = document.getElementById('menu_btn');
+  var bloqueado = false;
+  new MutationObserver(function(){
+    var abierto = !m.classList.contains('hidden');
+    if(btn) btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    if(abierto && !bloqueado){
+      bloqueado = true;
+      var w = window.innerWidth - document.documentElement.clientWidth;
+      document.documentElement.style.overflow = 'hidden';
+      if(w > 0){
+        document.body.style.paddingRight = w + 'px';
+        var cab = document.querySelector('header');
+        if(cab) cab.style.paddingRight = w + 'px';
+      }
+      var cerrar = m.querySelector('button');
+      if(cerrar) cerrar.focus();
+    } else if(!abierto && bloqueado){
+      bloqueado = false;
+      document.documentElement.style.overflow = '';
+      document.body.style.paddingRight = '';
+      var cab2 = document.querySelector('header');
+      if(cab2) cab2.style.paddingRight = '';
+      if(btn && m.contains(document.activeElement)) btn.focus();
+    }
+  }).observe(m, {attributes:true, attributeFilter:['class']});
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !m.classList.contains('hidden')) m.classList.add('hidden');
+  });
+  m.addEventListener('touchmove', function(e){
+    if(m.classList.contains('hidden')) return;
+    var p = m.children[1];
+    if(p && p.contains(e.target) && p.scrollHeight > p.clientHeight) return;
+    e.preventDefault();
+  }, {passive:false});
+  m.addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if(!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    m.classList.add('hidden');
+    var ir = function(){ if(window.__navMenu) return; window.__navMenu = true; window.location.assign(a.href); };
+    requestAnimationFrame(function(){ requestAnimationFrame(ir); });
+    setTimeout(ir, 120);
+  });
+})();
+</script><script>
+/* Si el menu de escritorio no cabe (ventana estrecha o zoom de solo
+   texto al 200 %), se pasa al menu movil: se oculta la lista y
+   aparece la hamburguesa. Cuando todo cabe, no cambia nada. */
+(function(){
+  var header = document.querySelector('header');
+  if(!header) return;
+  var nav = header.querySelector('nav');
+  if(!nav) return;
+  var logo = nav.firstElementChild && nav.firstElementChild.querySelector('a');
+  var menu = nav.lastElementChild;
+  var btn = document.getElementById('menu_btn');
+  if(!logo || !menu || !btn || menu === nav.firstElementChild) return;
+  var mq = window.matchMedia('(min-width: 1024px)');
+  var pendiente = false;
+  function ajustar(){
+    pendiente = false;
+    if(!mq.matches){
+      header.classList.remove('nav-compact');
+      return;
+    }
+    var estaba = header.classList.contains('nav-compact');
+    if(estaba) header.classList.remove('nav-compact');
+    var noCabe = nav.scrollWidth > nav.clientWidth + 1;
+    if(noCabe){
+      header.classList.add('nav-compact');
+      if(!estaba && menu.contains(document.activeElement)) btn.focus();
+    }
+  }
+  function programar(){
+    if(pendiente) return;
+    pendiente = true;
+    setTimeout(ajustar, 30);
+  }
+  window.addEventListener('resize', programar);
+  if(mq.addEventListener) mq.addEventListener('change', programar);
+  else if(mq.addListener) mq.addListener(programar);
+  if(window.ResizeObserver) new ResizeObserver(programar).observe(logo);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(programar);
+  programar();
+})();
+</script></body></html>

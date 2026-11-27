@@ -1,0 +1,7 @@
+# robots.txt — paco-c.com
+# Indica a los buscadores qué pueden rastrear del sitio.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://paco-c.com/sitemap.xml

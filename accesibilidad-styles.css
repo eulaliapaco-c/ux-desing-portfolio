@@ -1,0 +1,336 @@
+/* Hover de enlaces: engrosa el trazo sin alterar el ancho del texto.
+   Cambiar font-weight en hover ensancha la letra y desplaza el texto
+   vecino (el menu "temblaba" al pasar el raton); el contorno no ocupa
+   sitio nuevo, asi que nada se mueve. */
+.hover-engrosar:hover { -webkit-text-stroke: 0.6px currentcolor; }
+
+/* Menu estable: el enlace de la pagina actual se marca SIN cambiar el peso
+   de la letra ni anadir bordes que ocupen sitio. Con font-semibold, ese
+   texto medía hasta 10 px de mas, y como el menu va alineado a la derecha,
+   el bloque entero se desplazaba al navegar. El subrayado no ocupa espacio:
+   la posicion del menu es identica en todas las paginas. */
+header nav a.font-semibold {
+    font-weight: 400 !important;
+    border-bottom-width: 0 !important;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.32em;
+    /* Da el aire de "semibold" sin engordar el avance del texto. */
+    -webkit-text-stroke: 0.35px currentcolor;
+}
+
+/* Casilla de consentimiento (contacto.html). Medía 20 px con un borde
+   de 1 px casi invisible y, al marcarla, se ponía azul: es el color por
+   defecto del plugin de formularios, ajeno a la paleta. Ahora mide
+   24 px (el mínimo táctil de WCAG 2.5.8), el borde es de 2 px y gris
+   (4,8:1 sobre blanco), al marcar se rellena del morado de la marca y
+   al pasar el ratón aparece un halo suave. Si se envía sin marcarla,
+   el borde se pone rojo de error (aria-invalid). */
+#contactForm #consentimiento {
+    border-color: #78716C;
+    background-color: #fff;
+    transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+#contactForm #consentimiento:hover {
+    border-color: #804E73;
+    box-shadow: 0 0 0 3px rgba(128, 78, 115, 0.12);
+}
+#contactForm #consentimiento:checked {
+    background-color: #804E73;
+    border-color: #804E73;
+}
+#contactForm #consentimiento:checked:hover {
+    background-color: #6E4263;
+    border-color: #6E4263;
+}
+#contactForm #consentimiento[aria-invalid="true"] {
+    border-color: #BA1A1A;
+    box-shadow: 0 0 0 3px rgba(186, 26, 26, 0.12);
+}
+
+/* Casillas de accesibilidad.html (alto contraste y reducir movimiento).
+   Traian la clase border-surface-card, que deja el borde en #E7E3E0
+   (1,28:1 sobre blanco): la casilla casi no se veia. Se igualan a la de
+   consentimiento, con borde de 2 px y gris a 4,8:1, para cumplir
+   1.4.11 (contraste de elementos no textuales, AA). */
+#checkboxContrast,
+#checkboxMotion {
+    border-width: 2px;
+    border-color: #78716C;
+}
+
+/* Pista del deslizador de tamano de texto (accesibilidad.html).
+   El relleno rosa claro quedaba a 1,22:1 sobre la tarjeta blanca y la
+   pista no se distinguia. Un borde fino gris a 4,8:1 sobre blanco y
+   3,9:1 sobre el rosa delimita el control sin cambiar el diseno ni la
+   altura (8 px, border-box). Es el mismo gris de las casillas. */
+#sliderTrack {
+    border: 1px solid #78716C;
+}
+
+/* El logotipo nunca parte en dos lineas. La clase whitespace-nowrap
+   esta escrita en el HTML pero no se compilo en css/tailwind.css
+   (white-space: normal), asi que con el zoom de solo texto al 200 %
+   "PACO-C" se partia por el guion. Se fija solo al enlace del logo:
+   el resto del menu puede seguir partiendo sus etiquetas cuando no
+   caben. A tamano normal no cambia nada. */
+header nav > div:first-child > a {
+    white-space: nowrap;
+}
+
+/* Y el bloque del logo no se encoge por debajo de su contenido: sin
+   esto, el enlace (ya sin partir) se desbordaba de su columna y se
+   montaba encima de "Inicio". Con flex-shrink: 0 el logo conserva su
+   ancho y es el menu el que se sale por la derecha. */
+header nav > div:first-child {
+    flex-shrink: 0;
+}
+
+/* Cabecera compacta: cuando el menu de escritorio no cabe (ventana
+   estrecha o zoom de solo texto al 200 %), el script anade la clase
+   nav-compact al header. Se oculta la lista y aparece la hamburguesa,
+   que ya existia para el movil. Solo actua a partir de 1024 px; por
+   debajo manda el comportamiento normal del menu movil. */
+@media (min-width: 1024px) {
+    header.nav-compact nav > div:last-child {
+        display: none;
+    }
+    header.nav-compact #menu_btn {
+        display: inline-block;
+    }
+    /* El panel del menu movil tambien lleva el logo. Al 200 % de texto
+       necesita mas ancho: 352 px en vez de 288 para que "PACO-C" quepa
+       en una linea junto al boton de cerrar. Solo se aplica cuando la
+       cabecera esta compacta (escritorio); en el movil sigue en 288. */
+    header.nav-compact + #mobile_menu .relative {
+        width: 22rem;
+    }
+    header.nav-compact + #mobile_menu span.flex.items-center {
+        white-space: nowrap;
+    }
+}
+
+/* Contraste de los campos del formulario (WCAG 1.4.11 AA).
+   El borde #E7E3E0 sobre el blanco del campo daba 1,28:1 y sobre la
+   crema de la pagina 1,13:1; el minimo es 3:1. Con #8A8580 sube a
+   3,65:1 sobre blanco y 3,25:1 sobre crema. Solo afecta a los
+   controles del formulario de contacto: los bordes decorativos de
+   las tarjetas y del resto de la web no cambian. */
+#contactForm input:not([type="hidden"]),
+#contactForm select,
+#contactForm textarea {
+    border-color: #8A8580;
+}
+
+/* Cabecera fija de 96,61 px: al tabular o al usar el enlace de salto, el
+   navegador sube el elemento hasta el borde superior y la cabecera lo
+   tapaba (hasta 97 px de un campo de formulario). scroll-padding-top es
+   la propiedad pensada para esto: reserva ese alto solo al desplazarse,
+   asi que el foco y los anclajes quedan siempre por debajo. No ocupa
+   espacio en el flujo ni mueve nada de sitio. */
+html {
+    scroll-padding-top: 7rem;
+}
+
+/* Transicion de vista entre paginas (Chrome/Edge 126+): fundido suave.
+   Protegida: quien prefiere menos movimiento no ve ninguna animacion. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+
+    /* El fondo del grupo es el color de la pagina (crema), nunca el blanco
+       del lienzo: aunque algo se transparente, no aparece un destello. */
+    ::view-transition {
+        background-color: rgb(244, 241, 238);
+    }
+
+    /* La pagina vieja se queda quieta y opaca debajo; la nueva entra encima
+       con un fundido. Asi no hay NINGUN instante sin contenido: en todo
+       momento se ve una pagina entera, no una mezcla lavada.
+
+       Duracion: 0,1 s resultaba demasiado corto. Son solo 6 fotogramas, y en
+       cada uno se ven dos paginas mezcladas al 50 % (dos titulares, dos
+       subrayados); el ojo lo lee como un parpadeo, no como una transicion.
+       Con 0,6 s el fundido se percibe como intencionado y desaparece esa
+       sensacion de salto. Medido: nada se desplaza, solo cambia la opacidad. */
+    ::view-transition-old(root) {
+        animation: none;
+        opacity: 1;
+    }
+    ::view-transition-new(root) {
+        animation: vt-entrar 0.6s ease-out both;
+    }
+
+    @keyframes vt-entrar {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+}
+
+        body.high-contrast * { color: #000 !important; border-color: #000 !important; font-weight: 700 !important; }
+        body.high-contrast { background-color: #fff !important; }
+        body.high-contrast .bg-primary, body.high-contrast .bg-primary * { color: #fff !important; }
+        body.high-contrast section.bg-\[\#7A3A5B\], body.high-contrast section.bg-\[\#7A3A5B\] * { color: #fff !important; }
+        body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+
+        /* Escala tipografica "Grande" (x1.12): agranda solo el texto, nunca la maquetacion.
+           Los iconos (material-symbols-outlined) se excluyen para que no cambien de tamano. */
+        html.texto-grande body { font-size: 17.92px; overflow-wrap: break-word; }
+        html.texto-grande input, html.texto-grande select, html.texto-grande textarea { font-size: 17.92px; }
+
+        html.texto-grande .text-h1:not(.material-symbols-outlined) { font-size: 71.68px; }
+        html.texto-grande .text-h2:not(.material-symbols-outlined) { font-size: 44.8px; }
+        html.texto-grande .text-h3:not(.material-symbols-outlined) { font-size: 31.36px; }
+        html.texto-grande .text-body-lg:not(.material-symbols-outlined) { font-size: 20.16px; }
+        html.texto-grande .text-body-md:not(.material-symbols-outlined) { font-size: 17.92px; }
+        html.texto-grande .text-label-md:not(.material-symbols-outlined) { font-size: 15.68px; }
+        html.texto-grande .text-2xl:not(.material-symbols-outlined) { font-size: 26.88px; line-height: 1.3333; }
+        html.texto-grande .text-4xl:not(.material-symbols-outlined) { font-size: 40.32px; line-height: 1.1111; }
+        html.texto-grande .text-lg:not(.material-symbols-outlined) { font-size: 20.16px; line-height: 1.5556; }
+        html.texto-grande .text-sm:not(.material-symbols-outlined) { font-size: 15.68px; line-height: 1.4286; }
+        html.texto-grande .text-xs:not(.material-symbols-outlined) { font-size: 13.44px; line-height: 1.3333; }
+        html.texto-grande .text-\[10px\]:not(.material-symbols-outlined) { font-size: 11.2px; }
+        html.texto-grande .text-\[11px\]:not(.material-symbols-outlined) { font-size: 12.32px; }
+        html.texto-grande .text-\[16px\]:not(.material-symbols-outlined) { font-size: 17.92px; }
+        html.texto-grande .text-\[18px\]:not(.material-symbols-outlined) { font-size: 20.16px; }
+        html.texto-grande .text-\[20px\]:not(.material-symbols-outlined) { font-size: 22.4px; }
+        html.texto-grande .text-\[30px\]:not(.material-symbols-outlined) { font-size: 33.6px; }
+        html.texto-grande .text-\[0\.75rem\]:not(.material-symbols-outlined) { font-size: 13.44px; }
+        html.texto-grande .text-\[1\.375rem\]:not(.material-symbols-outlined) { font-size: 24.64px; }
+        html.texto-grande .text-\[2\.5rem\]:not(.material-symbols-outlined) { font-size: 44.8px; }
+        html.texto-grande .legal-content h2 { font-size: 31.36px; }
+        html.texto-grande .legal-content h3 { font-size: 22.4px; }
+        html.texto-grande .legal-content p, html.texto-grande .legal-content ul { font-size: 17.92px; }
+        html.texto-grande .botones-ajustes { flex-wrap: wrap; }
+
+        @media (min-width: 640px) {
+            html.texto-grande .sm\:text-label-md:not(.material-symbols-outlined) { font-size: 15.68px; }
+            html.texto-grande .sm\:text-\[1\.75rem\]:not(.material-symbols-outlined) { font-size: 31.36px; }
+        }
+        @media (min-width: 768px) {
+            html.texto-grande .md\:text-base:not(.material-symbols-outlined) { font-size: 17.92px; line-height: 1.5; }
+            html.texto-grande .md\:text-h1:not(.material-symbols-outlined) { font-size: 71.68px; }
+            html.texto-grande .md\:text-h2:not(.material-symbols-outlined) { font-size: 44.8px; }
+            html.texto-grande .md\:text-xs:not(.material-symbols-outlined) { font-size: 13.44px; line-height: 1.3333; }
+        }
+
+        /* Escala móvil coherente: todos los h1 y h2 de página, incluidas las
+           portadas, por debajo de 768 px. h3 y cuerpo no cambian. */
+        @media (max-width: 767.98px) {
+            .text-h1 { font-size: 44px; }
+            .text-h2 { font-size: 34px; }
+            html.texto-grande .text-h1:not(.material-symbols-outlined) { font-size: 49.28px; }
+            html.texto-grande .text-h2:not(.material-symbols-outlined) { font-size: 38.08px; }
+        }
+
+        /* Volver arriba: aparece solo tras bajar una pantalla. Sin JS queda oculto. */
+        .back-to-top {
+            position: fixed;
+            right: 0.5rem;
+            bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+            z-index: 40;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 3rem;
+            height: 3rem;
+            padding: 0;
+            border: 1px solid #C9BFB8;
+            border-radius: 9999px;
+            background: #fff;
+            color: #A86E97;
+            box-shadow: 0 10px 30px rgba(45, 41, 38, 0.36), 0 3px 8px rgba(45, 41, 38, 0.22);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: opacity 200ms ease, transform 200ms ease, visibility 200ms;
+        }
+        .back-to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+        .back-to-top:hover { background: #A86E97; border-color: #A86E97; color: #fff; }
+        .back-to-top:focus-visible { outline: 3px solid #9C507C; outline-offset: 3px; }
+        .back-to-top svg { display: block; width: 24px; height: 24px; }
+        body.high-contrast .back-to-top { background: #fff !important; border-color: #000 !important; }
+        body.high-contrast .back-to-top:hover { background: #fff !important; color: #000 !important; }
+        @media (min-width: 768px) {
+            .back-to-top { right: 1.25rem; bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); width: 3.25rem; height: 3.25rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } }
+        @media print { .back-to-top { display: none !important; } }
+
+/* Menu movil: en ventanas bajas el panel compacta sus huecos para que
+   los enlaces legales (Politica de privacidad, Aviso legal) queden
+   dentro de la pantalla sin hacer scroll. */
+@media (max-height: 560px) {
+  #mobile_menu nav { gap: 1rem; padding-top: 1rem; }
+}
+/* Objetivos tactiles de 44 px sin alterar la maquetacion.
+   Los enlaces del panel movil miden 28 px de alto y el boton del menu
+   40 x 47: se les anade un pseudo-elemento transparente que amplia la
+   zona de pulsacion (28 + 8 + 8 = 44, 40 + 2 + 2 = 44) sin mover un
+   solo pixel, porque no ocupa espacio en el flujo. El hueco de 24 px
+   entre enlaces deja 8 px de aire entre zonas, asi que no se solapan. */
+#mobile_menu nav a { position: relative; }
+#mobile_menu nav a::before {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+}
+#menu_btn { position: relative; }
+#menu_btn::before {
+    content: "";
+    position: absolute;
+    inset: 0 -2px;
+}
+
+/* Enlaces del pie: 24 px de alto (WCAG 2.5.8 AA).
+   Medían 20 px (el alto del texto, text-sm). Con 2 px de relleno arriba
+   y abajo la zona de clic llega a 24 sin mover el texto ni cambiar el
+   ancho: queda un hueco de 16 px entre zonas, asi que no se puede
+   pulsar un enlace por error creyendo tocar otro. El pie crece 4 px
+   en escritorio (una fila) y 12 px en movil (tres filas). */
+footer a {
+    padding-block: 2px;
+}
+
+/* Palabras Anterior / Siguiente / Volver que solo se ven en movil
+   (el span lleva sm:hidden). Conservan el aire de la micro-etiqueta
+   pero con un interletraje mas corto: con el tracking-widest completo,
+   14 px no caben a 320 px. */
+.palabra-movil {
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: 0.35px;
+}
+
+/* En movil, el hueco entre el chevron y la palabra se reduce para que
+   "Anterior" y "Siguiente" quepan a 320 px sin tocarse. Solo afecta a
+   la navegacion anterior/siguiente de los proyectos. */
+@media (max-width: 639.98px) {
+    nav.py-16 > a.group {
+        gap: 0.5rem;
+    }
+}
+
+/* Enlaces anterior/siguiente de los proyectos: su rotulo visible se
+   oculta en pantallas estrechas, pero debe seguir en el arbol
+   accesible para que el lector anuncie el destino. Con sr-only el texto
+   queda fuera de la vista pero disponible; a partir de 640 px vuelve a
+   su posicion y tamano normales. */
+@media (min-width: 640px) {
+    .sm\:not-sr-only {
+        position: static;
+        width: auto;
+        height: auto;
+        padding: 0;
+        margin: 0;
+        overflow: visible;
+        clip: auto;
+        white-space: normal;
+    }
+    /* La utilidad sm:hidden no venia compilada en css/tailwind.css.
+       Oculta en escritorio las palabras Anterior / Siguiente / Volver
+       que solo deben verse en la version movil. */
+    .sm\:hidden {
+        display: none;
+    }
+}

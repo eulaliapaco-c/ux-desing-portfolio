@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="theme-color" content="#804e73"/>
+<title>Rediseño web Sala Verónicas — Caso de Estudio UX | Paco-C</title>
+<meta name="description" content="Caso de estudio del rediseño web de la Sala Verónicas: de sala de exposiciones en un edificio histórico a una experiencia digital viva, inclusiva y adaptativa."/>
+<link rel="canonical" href="https://paco-c.com/caso-estudio-sala-veronicas-web.html"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="Paco-C"/>
+<meta property="og:locale" content="es_ES"/>
+<meta property="og:title" content="Rediseño web Sala Verónicas — Caso de Estudio UX | Paco-C"/>
+<meta property="og:description" content="Caso de estudio del rediseño web de la Sala Verónicas: de sala de exposiciones en un edificio histórico a una experiencia digital viva, inclusiva y adaptativa."/>
+<meta property="og:url" content="https://paco-c.com/caso-estudio-sala-veronicas-web.html"/>
+<meta property="og:image" content="https://paco-c.com/img/og/og-web-sala-veronicas.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Comparativa entre la web inicial y la propuesta de rediseño"/>
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-700.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="fonts/material-symbols-outlined.woff2" as="font" type="font/woff2" crossorigin/>
+<link href="fonts/fuentes.css" rel="stylesheet"/>
+<link rel="stylesheet" href="css/tailwind.css"/>
+<link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+<link rel="shortcut icon" href="favicon/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="paco-c.com" />
+<link rel="manifest" href="favicon/site.webmanifest" />
+
+<style>
+        body { background-color: #F4F1EE; color: #2D2926; margin: 0; }
+        .material-symbols-outlined { font-family: 'Material Symbols Outlined', sans-serif; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .canvas-texture { background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); opacity: 0.03; pointer-events: none; }
+        body { min-height: max(884px, 100dvh); }
+        .museum-shadow { box-shadow: 0 4px 24px -4px rgba(45, 41, 38, 0.08); }
+        img { -webkit-user-drag: none; user-select: none; -moz-user-select: none; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #804e73; outline-offset: 2px; border-radius: 4px; }
+    </style>
+<link rel="stylesheet" href="accesibilidad-styles.css">
+<!-- twitter-cards -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Rediseño web Sala Verónicas — Caso de Estudio UX | Paco-C"/>
+<meta name="twitter:description" content="Caso de estudio del rediseño web de la Sala Verónicas: de sala de exposiciones en un edificio histórico a una experiencia digital viva, inclusiva y adaptativa."/>
+<meta name="twitter:image" content="https://paco-c.com/img/og/og-web-sala-veronicas.jpg"/>
+<meta name="twitter:image:alt" content="Comparativa entre la web inicial y la propuesta de rediseño"/>
+<!-- /twitter-cards -->
+<!-- json-ld -->
+<script type="application/ld+json">
+{
+    "@context":  "https://schema.org",
+    "@graph":  [
+                   {
+                       "@type":  "WebSite",
+                       "@id":  "https://paco-c.com/#website",
+                       "url":  "https://paco-c.com/",
+                       "name":  "Paco-C",
+                       "description":  "Portfolio de Paco-C, diseñadora UX/UI y artista visual: casos de estudio de producto digital y obra plástica donde el análisis se une a la sensibilidad.",
+                       "inLanguage":  "es",
+                       "publisher":  {
+                                         "@id":  "https://paco-c.com/#person"
+                                     }
+                   },
+                   {
+                       "@type":  "Person",
+                       "@id":  "https://paco-c.com/#person",
+                       "name":  "Eulalia Paco",
+                       "alternateName":  "Paco-C",
+                       "url":  "https://paco-c.com/sobre-mi.html",
+                       "image":  "https://paco-c.com/img/bio/bio-imagen.jpg",
+                       "jobTitle":  "Diseñadora UX/UI y artista visual",
+                       "description":  "Eulalia Paco (Paco-C), diseñadora UX/UI con formación en Bellas Artes: pensamiento analítico y sensibilidad artística en productos digitales accesibles.",
+                       "knowsAbout":  [
+                                          "Diseño UX",
+                                          "Diseño UI",
+                                          "Accesibilidad web",
+                                          "Arte visual",
+                                          "Pintura"
+                                      ],
+                       "sameAs":  [
+                                      "https://www.linkedin.com/in/eulalia-paco-c%C3%A1novas-2ba2a8170/"
+                                  ],
+                       "address":  {
+                                       "@type":  "PostalAddress",
+                                       "addressLocality":  "Murcia",
+                                       "addressCountry":  "ES"
+                                   }
+                   },
+                   {
+                       "@type":  "ProfessionalService",
+                       "@id":  "https://paco-c.com/#service",
+                       "name":  "Paco-C",
+                       "description":  "Diseño de productos digitales y creación de obra plástica: UX/UI, accesibilidad y arte visual.",
+                       "url":  "https://paco-c.com/",
+                       "image":  "https://paco-c.com/img/assets/og-paco-c.jpg",
+                       "email":  "eulaliapaco@gmail.com",
+                       "founder":  {
+                                       "@id":  "https://paco-c.com/#person"
+                                   },
+                       "areaServed":  {
+                                          "@type":  "City",
+                                          "name":  "Murcia"
+                                      },
+                       "address":  {
+                                       "@type":  "PostalAddress",
+                                       "addressLocality":  "Murcia",
+                                       "addressCountry":  "ES"
+                                   },
+                       "sameAs":  [
+                                      "https://www.linkedin.com/in/eulalia-paco-c%C3%A1novas-2ba2a8170/"
+                                  ]
+                   },
+                   {
+                       "@type":  "Article",
+                       "@id":  "https://paco-c.com/caso-estudio-sala-veronicas-web.html#webpage",
+                       "url":  "https://paco-c.com/caso-estudio-sala-veronicas-web.html",
+                       "name":  "Caso de Estudio Rediseño web Sala Verónicas",
+                       "description":  "Caso de estudio del rediseño web de la Sala Verónicas: de sala de exposiciones en un edificio histórico a una experiencia digital viva, inclusiva y adaptativa.",
+                       "inLanguage":  "es",
+                       "isPartOf":  {
+                                        "@id":  "https://paco-c.com/#website"
+                                    },
+                       "headline":  "Caso de Estudio Rediseño web Sala Verónicas",
+                       "image":  "https://paco-c.com/img/og/og-web-sala-veronicas.jpg",
+                       "author":  {
+                                      "@id":  "https://paco-c.com/#person"
+                                  },
+                       "publisher":  {
+                                         "@id":  "https://paco-c.com/#person"
+                                     },
+                       "mainEntityOfPage":  {
+                                                "@id":  "https://paco-c.com/caso-estudio-sala-veronicas-web.html"
+                                            },
+                       "breadcrumb":  {
+                                          "@id":  "https://paco-c.com/caso-estudio-sala-veronicas-web.html#breadcrumb"
+                                      }
+                   },
+                   {
+                       "@type":  "BreadcrumbList",
+                       "@id":  "https://paco-c.com/caso-estudio-sala-veronicas-web.html#breadcrumb",
+                       "itemListElement":  [
+                                               {
+                                                   "@type":  "ListItem",
+                                                   "position":  1,
+                                                   "name":  "Inicio",
+                                                   "item":  "https://paco-c.com/"
+                                               },
+                                               {
+                                                   "@type":  "ListItem",
+                                                   "position":  2,
+                                                   "name":  "Proyectos UX",
+                                                   "item":  "https://paco-c.com/proyectos-ux.html"
+                                               },
+                                               {
+                                                   "@type":  "ListItem",
+                                                   "position":  3,
+                                                   "name":  "Rediseño web Sala Verónicas",
+                                                   "item":  "https://paco-c.com/caso-estudio-sala-veronicas-web.html"
+                                               }
+                                           ]
+                   }
+               ]
+}
+</script>
+<!-- /json-ld -->
+<script>
+(function(){
+  window.addEventListener('pagereveal', function(e){
+    if (e.viewTransition) {
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          e.viewTransition.skipTransition();
+          return;
+        }
+      } catch(err) {}
+      try {
+        document.fonts.load('300 18px Inter');
+        document.fonts.load('400 18px Inter');
+        document.fonts.load('700 18px Atkinson Hyperlegible');
+        document.fonts.load('400 18px Atkinson Hyperlegible');
+      } catch(err) {}
+      return Promise.race([
+        document.fonts.ready,
+        new Promise(function(res){ setTimeout(res, 800); })
+      ]);
+    }
+  });
+})();
+</script>
+</head>
+<body class="font-body-md selection:bg-primary-container selection:text-white">
+<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary text-white px-4 py-2 rounded z-[100]">Saltar al contenido principal</a>
+<header class="bg-stone-50/90 backdrop-blur-md dark:bg-stone-950/90 fixed top-0 w-full z-50 border-b border-stone-200 dark:border-stone-800">
+<nav aria-label="Navegación principal" class="flex justify-between items-center px-8 md:px-12 py-6 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-4">
+<a href="index.html" class="flex items-center gap-2 text-lg font-['Inter'] font-bold tracking-[0.2em] text-stone-900 dark:text-stone-50 hover:text-primary focus:text-primary focus:outline-none transition-colors whitespace-nowrap"><img alt="" aria-hidden="true" class="h-12 w-auto" width="48" height="48" src="img/assets/logo.svg"/>PACO-C</a>
+<button class="lg:hidden p-2 text-stone-900 dark:text-stone-50 focus:outline-none focus:ring-2 focus:ring-primary" id="menu_btn" aria-controls="mobile_menu" aria-expanded="false" onclick="document.getElementById('mobile_menu').classList.remove('hidden')" aria-label="Abrir menú">
+<span class="material-symbols-outlined" aria-hidden="true">menu</span>
+</button>
+</div>
+<div class="hidden lg:flex items-center gap-10 overflow-x-auto shrink-0 font-['Public_Sans'] font-normal tracking-wide">
+<a class="text-stone-600 dark:text-stone-400 hover:text-primary dark:hover:text-primary hover-engrosar transition-colors whitespace-nowrap" href="index.html">Inicio</a>
+<a class="text-fuchsia-700 dark:text-fuchsia-400 font-semibold border-b border-fuchsia-700 hover:text-primary dark:hover:text-primary hover-engrosar transition-colors whitespace-nowrap" aria-current="page" href="proyectos-ux.html">Proyectos UX</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-primary dark:hover:text-primary hover-engrosar transition-colors whitespace-nowrap" href="sobre-mi.html">Sobre mí</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-primary dark:hover:text-primary hover-engrosar transition-colors whitespace-nowrap" href="proyectos-artisticos.html">Obras</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-primary dark:hover:text-primary hover-engrosar transition-colors whitespace-nowrap" href="contacto.html">Contacto</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-primary dark:hover:text-primary hover-engrosar transition-colors whitespace-nowrap" href="accesibilidad.html">Accesibilidad</a>
+</div>
+</nav>
+</header>
+<div class="hidden fixed inset-0 z-[60]" id="mobile_menu">
+<div class="absolute inset-0 bg-black/50" onclick="this.parentElement.classList.add('hidden')"></div>
+<div class="relative ml-auto w-72 h-full bg-stone-50 shadow-2xl flex flex-col overflow-y-auto">
+<div class="flex items-center justify-between px-6 py-5 border-b border-stone-200">
+<span class="flex items-center gap-2 text-lg font-bold tracking-[0.2em] text-stone-900"><img alt="" aria-hidden="true" class="h-11 w-auto" width="44" height="44" src="img/assets/logo.svg"/>PACO-C</span>
+<button class="p-2 text-stone-900 focus:outline-none focus:ring-2 focus:ring-primary" onclick="this.closest('#mobile_menu').classList.add('hidden')" aria-label="Cerrar menú">
+<span class="material-symbols-outlined" aria-hidden="true">close</span>
+</button>
+</div>
+<nav aria-label="Navegación principal" class="flex flex-col px-6 pt-6 gap-6 font-['Public_Sans'] font-normal tracking-wide text-lg">
+<a class="text-stone-600 hover:text-primary hover-engrosar transition-colors" href="index.html">Inicio</a>
+<a class="text-fuchsia-700 font-semibold border-l-4 border-fuchsia-700 pl-4" aria-current="page" href="proyectos-ux.html">Proyectos UX</a>
+<a class="text-stone-600 hover:text-primary hover-engrosar transition-colors" href="sobre-mi.html">Sobre mí</a>
+<a class="text-stone-600 hover:text-primary hover-engrosar transition-colors" href="proyectos-artisticos.html">Obras</a>
+<a class="text-stone-600 hover:text-primary hover-engrosar transition-colors" href="contacto.html">Contacto</a>
+<a class="text-stone-600 hover:text-primary hover-engrosar transition-colors" href="accesibilidad.html">Accesibilidad</a>
+<div class="border-t border-stone-200 my-4"></div>
+<a class="text-stone-500 hover:text-primary hover-engrosar transition-colors text-sm" href="politica-de-privacidad.html">Política de privacidad</a>
+<a class="text-stone-500 hover:text-primary hover-engrosar transition-colors text-sm" href="aviso-legal.html">Aviso legal</a>
+</nav>
+</div>
+</div>
+
+<main id="main-content" tabindex="-1">
+<section class="px-8 md:px-12 max-w-[1440px] mx-auto pt-24 md:pt-32 pb-8">
+<h1 class="font-h1 text-h1 mb-6 text-text-primary">
+  <span class="block font-label-md text-[0.75rem] sm:text-label-md text-primary tracking-[0.2em] uppercase mb-2">Caso de Estudio</span><span class="sr-only">,</span>
+  Redi&shy;seño <span class="text-[#A86E97] italic font-light">web Sala Veróni&shy;cas</span>
+</h1>
+<p class="font-body-lg text-body-lg text-text-secondary leading-relaxed max-w-prose">De una sala de exposiciones en un edificio histórico a una experiencia digital viva, inclusiva y adaptativa.</p>
+<div class="mt-8 w-full max-w-5xl aspect-video rounded-xl overflow-hidden museum-shadow">
+<img loading="lazy" alt="Moodboard del rediseño web de la Sala Verónicas: un portátil muestra la página web de Sala Verónicas que invita a descubrir el arte contemporáneo desde una nueva perspectiva" class="w-full h-full object-cover" src="img/proyect/proyectos-ux/web-sala-veronicas/moodboardredisenowebsalaveronicas.jpg" width="1672" height="941" decoding="async"/>
+</div>
+</section>
+<section class="px-8 md:px-12 lg:px-20 max-w-[1440px] mx-auto pt-8 pb-16">
+<div class="grid md:grid-cols-2 gap-16 items-start">
+<div>
+<h2 class="font-h2 text-h2 mb-6">Contexto</h2>
+<p class="font-body-lg text-body-lg text-text-primary leading-relaxed mb-6 max-w-prose">La Sala Verónicas es un espacio expositivo singular: una antigua iglesia barroca del siglo XVIII en Murcia, desacralizada y rehabilitada como galería de arte contemporáneo y protegida como Bien de Interés Cultural. Cada año alberga tres exposiciones comisariadas, siempre una de artista regional y las demás nacionales o internacionales, con nombres como Peter Greenaway, Juan Uslé o Marina Núñez, en sus 43 metros lineales de muro.</p>
+<p class="font-body-lg text-body-lg text-text-primary leading-relaxed max-w-prose">Su presencia digital no estaba a la altura. Era una web estática y puramente informativa, con un menú vertical poco intuitivo. Detecté esa desconexión entre el valor del espacio físico y su versión digital, y decidí tomarla como proyecto propio de rediseño UX.</p>
+</div>
+<div>
+<h2 class="font-h2 text-h2 mb-6">Rol</h2>
+<div class="space-y-4">
+<div class="border-b border-surface-card pb-4">
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest block mb-1">Duración</span>
+<p class="font-body-md text-text-primary">2 meses (oct 2025 — dic 2025)</p>
+</div>
+<div class="border-b border-surface-card pb-4">
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest block mb-1">Equipo</span>
+<p class="font-body-md text-text-primary">1 Diseñador UX/UI (investigación, diseño y prototipado)</p>
+</div>
+<div class="border-b border-surface-card pb-4">
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest block mb-1">Herramientas</span>
+<p class="font-body-md text-text-primary">Figma (Diseño UI y Prototipado), FigJam (Flujos de usuario y Mapas de viaje)</p>
+</div>
+<div>
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest block mb-1">Métodos</span>
+<p class="font-body-md text-text-primary">Análisis de la competencia, entrevistas a usuarios, mapas de empatía, mapas del viaje del usuario, flujos de usuario, pruebas de usabilidad y accesibilidad, pruebas de árbol de contenidos, evaluación heurística e IA</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="px-8 md:px-12 lg:px-20 max-w-[1440px] mx-auto py-16 bg-white">
+<div class="max-w-3xl">
+<h2 class="font-h2 text-h2 mb-8">La Premisa</h2>
+<p class="font-body-lg text-body-lg text-text-primary italic leading-relaxed">"Frente a una web que respondía igual a todos, este rediseño adapta la interfaz a las necesidades individuales de cada visitante: accesibilidad, tiempo y contexto. La inclusividad y los flujos de interacción están integrados desde la raíz, no añadidos a posteriori."</p>
+</div>
+</section>
+<section class="px-8 md:px-12 lg:px-20 max-w-[1440px] mx-auto py-16">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-h2 text-h2 mb-6">El Desafío</h2>
+<p class="font-body-lg text-body-lg text-text-primary leading-relaxed mb-6 max-w-prose">El problema de fondo era la fragmentación cultural: distintos públicos llegaban a una misma web plana, con una navegación poco intuitiva que dificultaba encontrar lo que buscaban, sin que la interfaz reconociera sus necesidades. Para entenderlo, construí cinco perfiles de usuario con el framework 5W (Who, What, When, Where, Why):</p>
+<div class="flex flex-col gap-4 mb-6">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" aria-hidden="true">visibility</span>
+<div>
+<span class="font-body-md font-bold text-text-primary block">Pilar (61 años, con baja visión)</span>
+<span class="font-body-md text-text-primary">Quiere explorar arte con autonomía, pero se topa con webs sin lectura por voz ni alto contraste.</span>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" aria-hidden="true">smartphone</span>
+<div>
+<span class="font-body-md font-bold text-text-primary block">Ana (Profesora de historia y viajera cultural)</span>
+<span class="font-body-md text-text-primary">Necesita consultar horarios y reservar desde el móvil, a menudo sobre la marcha.</span>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" aria-hidden="true">family_restroom</span>
+<div>
+<span class="font-body-md font-bold text-text-primary block">Marcos (Arquitecto y padre de dos niños)</span>
+<span class="font-body-md text-text-primary">Busca actividades familiares claras para organizar sus fines de semana.</span>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" aria-hidden="true">palette</span>
+<div>
+<span class="font-body-md font-bold text-text-primary block">Elías y Nuria (Artista y comisaria)</span>
+<span class="font-body-md text-text-primary">Dependen de agendas actualizadas y convocatorias bien estructuradas para su desarrollo profesional.</span>
+</div>
+</div>
+</div>
+<p class="font-body-lg text-body-lg text-text-primary leading-relaxed max-w-prose">Además de los perfiles, el análisis competitivo confirmó la brecha. Frente a museos de referencia como Tate Modern, Thyssen-Bornemisza y Reina Sofía, que priorizan la accesibilidad, la jerarquía visual y las funciones de reserva, la web de la Sala Verónicas carecía de atributos WAI-ARIA, de navegación intuitiva, de diseño responsive real, de herramientas de reserva y de una identidad visual coherente con el edificio.</p>
+</div>
+<div>
+<figure class="rounded-xl overflow-hidden museum-shadow bg-white">
+<img loading="lazy" alt="Esquema del mapa del sitio" aria-describedby="desc-sitemap" class="w-full h-auto object-contain p-4" src="img/proyect/proyectos-ux/web-sala-veronicas/sitemapwebsalaveronicas.jpg" width="1606" height="750" decoding="async"/>
+</figure>
+<p class="text-sm text-text-primary italic mt-2 block">Esquema del mapa del sitio.</p>
+<div id="desc-sitemap" class="sr-only">
+<p class="font-body-md mb-2">Mapa del sitio web organizado jerárquicamente a partir de la página de inicio:</p>
+<ul class="list-disc list-inside space-y-1 ml-4">
+  <li>Página de inicio
+    <ul class="list-disc list-inside ml-6">
+      <li>Sobre la sala</li>
+      <li>Exposiciones
+        <ul class="list-disc list-inside ml-6">
+          <li>Exposición actual</li>
+          <li>Próxima exposición</li>
+          <li>Exposiciones anteriores</li>
+        </ul>
+      </li>
+      <li>Recursos
+        <ul class="list-disc list-inside ml-6">
+          <li>Catálogos</li>
+          <li>Premios</li>
+          <li>Noticias</li>
+        </ul>
+      </li>
+      <li>Agenda
+        <ul class="list-disc list-inside ml-6">
+          <li>Actividades</li>
+          <li>Agenda</li>
+        </ul>
+      </li>
+      <li>Cómo llegar
+        <ul class="list-disc list-inside ml-6">
+          <li>Mapa</li>
+          <li>Autobuses</li>
+          <li>Aparcamiento</li>
+          <li>Ubicación</li>
+        </ul>
+      </li>
+      <li>Contacto
+        <ul class="list-disc list-inside ml-6">
+          <li>Lugares de contacto</li>
+          <li>Formulario de contacto</li>
+          <li>Suscripción al boletín</li>
+          <li>Redes sociales</li>
+        </ul>
+      </li>
+      <li>Accesibilidad
+        <ul class="list-disc list-inside ml-6">
+          <li>Tamaño de fuente</li>
+          <li>Modo oscuro</li>
+          <li>Dificultad auditiva</li>
+        </ul>
+      </li>
+      <li>Idioma
+        <ul class="list-disc list-inside ml-6">
+          <li>EN</li>
+          <li>FR</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+<div class="mt-4 space-y-2">
+<p>Anunciará la Página de inicio como el nodo raíz.</p>
+<p>Indicará que hay una lista de 8 secciones principales (nivel 1):</p>
+<ul class="list-disc list-inside ml-4 space-y-1">
+<li>Sobre la sala (sección única).</li>
+<li>Exposiciones (anunciará "lista de 3 elementos anidada"): Exposición actual, Próxima exposición, Exposiciones anteriores.</li>
+<li>Recursos (lista de 3 elementos): Catálogos, Premios, Noticias.</li>
+<li>Agenda (lista de 2 elementos): Actividades, Agenda.</li>
+<li>Cómo llegar (lista de 4 elementos): Mapa, Autobuses, Aparcamiento, Ubicación.</li>
+<li>Contacto (lista de 4 elementos): Lugares de contacto, Formulario de contacto, Suscripción al boletín, Redes sociales.</li>
+<li>Accesibilidad (lista de 3 elementos): Tamaño de fuente, Modo oscuro, Dificultad auditiva.</li>
+<li>Idioma (lista de 2 elementos): EN, FR.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="px-8 md:px-12 lg:px-20 max-w-[1440px] mx-auto py-16 bg-[#F4F1EE]">
+<div class="text-center mb-20">
+<h2 class="font-h2 text-h2 mb-4">El Proceso</h2>
+<p class="font-body-md text-body-md text-text-primary uppercase tracking-widest">METODOLOGÍA DE DISEÑO CENTRADA EN EL USUARIO</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="bg-white p-10 rounded-lg museum-shadow hover:shadow-sm transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" aria-hidden="true">diversity_1</span>
+<h3 class="font-h3 text-h3 mb-4">Empatizar</h3>
+<p class="font-body-md text-text-primary mb-4">Investigar con 5 usuarios para entender sus necesidades reales y mapear emociones, barreras y oportunidades de mejora del sitio.</p>
+<ul class="text-sm space-y-2 text-text-primary">
+<li>• Perfiles de usuario, mapas de empatía y declaración de metas</li>
+<li>• Mapas del viaje del usuario</li>
+<li>• Análisis competitivo</li>
+</ul>
+</div>
+<div class="bg-white p-10 rounded-lg museum-shadow hover:shadow-sm transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" aria-hidden="true">architecture</span>
+<h3 class="font-h3 text-h3 mb-4">Definir</h3>
+<p class="font-body-md text-text-primary mb-4">Sintetizar los hallazgos en una estrategia de producto clara.</p>
+<ul class="text-sm space-y-2 text-text-primary">
+<li>• User flow</li>
+<li>• Tree testing</li>
+<li>• Problem statements</li>
+</ul>
+</div>
+<div class="bg-white p-10 rounded-lg museum-shadow hover:shadow-sm transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" aria-hidden="true">lightbulb</span>
+<h3 class="font-h3 text-h3 mb-4">Idear</h3>
+<p class="font-body-md text-text-primary mb-4">Explorar soluciones visuales y estructurales, incluida la arquitectura de la información, que dio lugar al mapa del sitio.</p>
+<ul class="text-sm space-y-2 text-text-primary">
+<li>• Brainstorming</li>
+<li>• Wireframes Lo-Fi</li>
+<li>• Sitemap</li>
+<li>• Arquitectura de la información (IA)</li>
+<li>• Moodboards</li>
+</ul>
+</div>
+<div class="bg-white p-10 rounded-lg museum-shadow hover:shadow-sm transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl mb-6" aria-hidden="true">draw</span>
+<h3 class="font-h3 text-h3 mb-4">Prototipar</h3>
+<p class="font-body-md text-text-primary mb-4">Diseñar en alta fidelidad y validar la propuesta de forma iterativa.</p>
+<ul class="text-sm space-y-2 text-text-primary">
+<li>• Design system</li>
+<li>• Hi-Fi prototypes</li>
+<li>• Microinteracciones</li>
+<li>• Análisis heurístico</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="px-8 md:px-12 lg:px-20 max-w-[1440px] mx-auto py-16">
+<div class="max-w-4xl">
+<h3 class="font-h3 text-h3 mb-4">Accesibilidad basada en los principios WCAG</h3>
+<p class="font-body-lg text-body-lg text-text-primary leading-relaxed mb-6">Comparativa entre la interfaz web previa y la nueva propuesta donde la accesibilidad se integra desde la base del diseño.</p>
+</div>
+<div class="max-w-4xl space-y-4 mb-8">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" aria-hidden="true">block</span>
+<div>
+<span class="font-body-md font-bold text-text-primary block">Antes (Interfaz poco adaptativa)</span>
+<span class="font-body-md text-text-primary">La web ofrecía pocas opciones para adaptar la visualización a las necesidades de cada persona. El texto podía resultar demasiado pequeño y, para leerlo con comodidad, era necesario recurrir al zoom del navegador, que obligaba a ampliar y desplazar la página para consultar el contenido.</span>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" aria-hidden="true">auto_awesome</span>
+<div>
+<span class="font-body-md font-bold text-text-primary block">Después: Diseño basado en los principios de accesibilidad WCAG</span>
+<span class="font-body-md text-text-primary">El rediseño incorpora criterios de accesibilidad siguiendo los principios de las WCAG. Incluye un apartado específico desde el que se puede ajustar el contraste, el tamaño del texto y otras opciones de visualización para facilitar la consulta de la web según las necesidades de cada persona.</span>
+</div>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden museum-shadow max-w-5xl">
+<img loading="lazy" alt="Comparativa visual entre la web inicial y la propuesta de rediseño" aria-describedby="desc-comparativa" class="w-full h-full object-cover" src="img/proyect/proyectos-ux/web-sala-veronicas/comparativasalaveronicas.jpg" width="1778" height="932" decoding="async"/>
+</div>
+<p class="text-sm text-text-secondary italic mt-2">Comparativa visual entre la web inicial y la propuesta de rediseño</p>
+<div id="desc-comparativa" class="sr-only">Imagen comparativa del sitio web de la Sala Verónicas. A la izquierda, el diseño original con una barra lateral izquierda de texto pequeño, logotipos institucionales y sellos de calidad desorganizados. A la derecha, la propuesta de rediseño con una navegación superior estructurada, jerarquía tipográfica clara, accesibilidad integrada y maquetación fluida.</div>
+<div class="flex flex-col justify-center max-w-4xl mt-8">
+<div class="mt-6">
+<h4 class="font-body-md font-bold text-text-primary mb-2">Una web pensada para distintas necesidades</h4>
+<p class="font-body-md text-text-primary mb-4">Diseñar una web para todo el mundo es un reto: cada persona tiene necesidades, preferencias y formas de navegar diferentes. En este rediseño he intentado tener en cuenta esa diversidad, tomando como referencia la investigación realizada e incorporando opciones que permiten adaptar la visualización y facilitan la navegación.</p>
+<p class="font-body-md font-bold text-text-primary mb-4">Un mismo sitio web, distintas necesidades</p>
+<div class="flex flex-col gap-4">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" aria-hidden="true">smartphone</span>
+<div>
+<span class="font-body-md font-bold text-text-primary block">Marcos · Visita en familia</span>
+<span class="font-body-md text-text-primary">Consulta la web desde el móvil durante el fin de semana. La información sobre los talleres familiares gana protagonismo y los botones tienen un tamaño cómodo para interactuar con ellos.</span>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" aria-hidden="true">computer</span>
+<div>
+<span class="font-body-md font-bold text-text-primary block">Pilar · Lectura accesible</span>
+<span class="font-body-md text-text-primary">Accede desde su ordenador y necesita una visualización más cómoda. Las opciones de accesibilidad le permiten aumentar el tamaño del texto, ajustar el contraste y navegar mediante el teclado.</span>
+</div>
+</div>
+</div>
+<p class="font-body-md font-bold text-text-primary mt-4">El objetivo no es ofrecer una solución perfecta para todo el mundo, sino reducir barreras y facilitar que cada persona pueda consultar la información con mayor comodidad.</p>
+</div>
+</div>
+</section>
+<section class="px-8 md:px-12 lg:px-20 max-w-[1440px] mx-auto py-16 bg-[#7A3A5B] text-white rounded-t-[4rem]">
+<div class="max-w-4xl mx-auto text-center">
+<h2 class="font-h2 text-h2 mb-12">El resultado</h2>
+<div class="grid md:grid-cols-3 gap-12">
+<div class="flex flex-col items-center text-center">
+<span class="font-h3 text-body-lg font-bold mb-2">Diagnóstico de la brecha digital</span>
+<span class="text-sm opacity-80 mt-2 max-w-xs">Cada carencia detectada frente a los referentes se convirtió en un requisito del rediseño, desde la accesibilidad hasta la identidad visual.</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<span class="font-h3 text-body-lg font-bold mb-2">Propuesta de arquitectura</span>
+<span class="text-sm opacity-80 mt-2 max-w-xs">Un mapa del sitio de ocho secciones principales que organiza el contenido según lo que busca cada visitante, junto con una lógica de contexto y una arquitectura de datos que conectan la investigación con una implementación web real.</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<span class="font-h3 text-body-lg font-bold mb-2">Prototipo de alta fidelidad</span>
+<span class="text-sm opacity-80 mt-2 max-w-xs">Un diseño que traslada la estructura estática a una interfaz adaptativa y accesible, definido a partir de las necesidades de los cinco perfiles.</span>
+</div>
+</div>
+<p class="mt-16 font-body-lg text-body-lg max-w-2xl mx-auto">Los resultados muestran tres decisiones implementables: una navegación en ocho secciones principales, una interfaz que cambia según el visitante (talleres familiares en el móvil para Marcos, alto contraste y navegación por teclado para Pilar) y una arquitectura de datos que sostiene esa lógica. Las tres nacen de los perfiles de la investigación.</p>
+</div>
+</section>
+<section class="px-8 md:px-12 lg:px-20 max-w-[1440px] mx-auto py-16">
+<div class="max-w-2xl">
+<h2 class="font-h2 text-h2 mb-6">Reflexión</h2>
+<p class="font-body-lg text-body-lg text-text-primary leading-relaxed mb-6">Este proyecto me ha ayudado a entender que diseñar una web para un espacio cultural va más allá de organizar contenidos y cuidar la estética. También implica pensar en cómo llega cada persona a la información, cómo se mueve por la web y qué dificultades puede encontrar en el camino.</p>
+<p class="font-body-lg text-body-lg text-text-primary leading-relaxed mb-6">Trabajar con perfiles y necesidades diferentes me ha hecho ver las limitaciones de diseñar pensando en un usuario medio. No todas las personas consultan la información de la misma manera ni parten de las mismas condiciones. Por eso, he intentado incorporar la accesibilidad desde las primeras decisiones de diseño, en lugar de tratarla como un ajuste final.</p>
+<p class="font-body-lg text-body-lg text-text-primary leading-relaxed mb-12">Me quedo con una idea: una web bien diseñada no debería limitarse a mostrar información, sino facilitar que cada persona pueda encontrarla y disfrutar de la propuesta cultural.</p>
+<a class="inline-block bg-primary text-white px-10 py-4 rounded-lg font-sans font-bold hover:bg-cta-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all duration-200" href="https://www.figma.com/proto/iww8q6fbyiqYF1C9eVaJus/wireframes-veronicas?node-id=937-2363&p=f&scaling=min-zoom&content-scaling=fixed&page-id=907%3A7157&starting-point-node-id=937%3A2363" target="_blank" rel="noopener" aria-label="Ver prototipo interactivo">Ver Prototipo Interactivo</a>
+</div>
+</section>
+<nav class="px-8 md:px-12 lg:px-20 max-w-[1440px] mx-auto flex justify-between items-center py-16 border-t border-outline-variant">
+<a class="group flex items-center gap-4" href="caso-estudio-sala-veronicas-app.html">
+<div class="w-12 h-12 flex items-center justify-center border border-outline-variant group-hover:border-primary group-hover:bg-primary/10 group-active:bg-primary/20 transition-colors rounded-lg">
+<span class="material-symbols-outlined text-text-primary group-hover:text-primary" aria-hidden="true">chevron_left</span>
+</div>
+<span class="sm:hidden font-label-md palabra-movil text-text-primary" aria-hidden="true">Anterior</span>
+<div class="sr-only sm:not-sr-only sm:block">
+<span class="font-label-md text-[10px] text-text-primary uppercase tracking-widest block">Anterior</span>
+<span class="font-h3 text-body-lg font-bold text-text-primary">Aplicación móvil Sala Verónicas</span>
+</div>
+</a>
+<a class="group flex items-center gap-4 text-right" href="caso-estudio-portfolio-paco-c.html">
+<div class="sr-only sm:not-sr-only sm:block">
+<span class="font-label-md text-[10px] text-text-primary uppercase tracking-widest block">Siguiente</span>
+<span class="font-h3 text-body-lg font-bold text-text-primary">Rediseño de portfolio Paco-C</span>
+</div>
+<span class="sm:hidden font-label-md palabra-movil text-text-primary" aria-hidden="true">Siguiente</span>
+<div class="w-12 h-12 flex items-center justify-center border border-outline-variant group-hover:border-primary group-hover:bg-primary/10 group-active:bg-primary/20 transition-colors rounded-lg">
+<span class="material-symbols-outlined text-text-primary group-hover:text-primary" aria-hidden="true">chevron_right</span>
+</div>
+</a>
+</nav>
+</main>
+
+<footer class="bg-stone-50 dark:bg-stone-950 border-t border-stone-200 dark:border-stone-800">
+<div class="max-w-[1440px] mx-auto py-16 px-8 md:px-12 text-center">
+<div class="flex flex-wrap justify-center items-center gap-4 text-sm font-['Public_Sans'] tracking-wide text-stone-600 dark:text-stone-400 mb-8">
+<a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="index.html">Inicio</a><span aria-hidden="true">|</span><a class="text-fuchsia-700 dark:text-fuchsia-400 font-semibold" href="proyectos-ux.html">Proyectos UX</a><span aria-hidden="true">|</span><a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="sobre-mi.html">Sobre mí</a><span aria-hidden="true">|</span><a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="proyectos-artisticos.html">Obras</a><span aria-hidden="true">|</span><a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="contacto.html">Contacto</a><span aria-hidden="true">|</span><a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="accesibilidad.html">Accesibilidad</a><span aria-hidden="true">|</span><a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="politica-de-privacidad.html">Política de privacidad</a><span aria-hidden="true">|</span><a class="text-stone-600 dark:text-stone-400 hover:text-primary hover:underline transition-colors" href="aviso-legal.html">Aviso legal</a>
+</div>
+<div class="text-sm font-['Public_Sans'] tracking-wide text-stone-600 dark:text-stone-400">PACO-C © 2026. Todos los derechos reservados.</div>
+</div>
+</footer>
+<script>(function(){if(localStorage.getItem("accesibilidad-font")==="2"){document.documentElement.classList.add("texto-grande")}})();</script>
+<script>document.addEventListener('contextmenu',function(e){if(e.target.tagName==='IMG')e.preventDefault()})</script>
+<script>
+(function(){
+  function applyStored(){
+    const contrast = localStorage.getItem('accesibilidad-contrast') === 'true';
+    const motion = localStorage.getItem('accesibilidad-motion') === 'true';
+    if (contrast) document.body.classList.add('high-contrast');
+    if (motion) document.body.classList.add('reduce-motion');
+  }
+  applyStored();
+})();
+</script>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="Volver al principio de la página" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<script>
+(function(){
+  var btn = document.getElementById('back-to-top');
+  if (!btn) return;
+  var h1 = document.querySelector('h1');
+  function update(){
+    var show = window.pageYOffset > Math.max(600, window.innerHeight * 0.75);
+    btn.classList.toggle('is-visible', show);
+    if (show) btn.hidden = false;
+  }
+  btn.hidden = false;
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  document.addEventListener('visibilitychange', update);
+  btn.addEventListener('click', function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('reduce-motion');
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (h1) {
+      if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
+      h1.focus({ preventScroll: true });
+    }
+  });
+})();
+</script>
+<script>
+(function(){
+  var m = document.getElementById('mobile_menu');
+  if(!m) return;
+  var btn = document.getElementById('menu_btn');
+  var bloqueado = false;
+  new MutationObserver(function(){
+    var abierto = !m.classList.contains('hidden');
+    if(btn) btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    if(abierto && !bloqueado){
+      bloqueado = true;
+      var w = window.innerWidth - document.documentElement.clientWidth;
+      document.documentElement.style.overflow = 'hidden';
+      if(w > 0){
+        document.body.style.paddingRight = w + 'px';
+        var cab = document.querySelector('header');
+        if(cab) cab.style.paddingRight = w + 'px';
+      }
+      var cerrar = m.querySelector('button');
+      if(cerrar) cerrar.focus();
+    } else if(!abierto && bloqueado){
+      bloqueado = false;
+      document.documentElement.style.overflow = '';
+      document.body.style.paddingRight = '';
+      var cab2 = document.querySelector('header');
+      if(cab2) cab2.style.paddingRight = '';
+      if(btn && m.contains(document.activeElement)) btn.focus();
+    }
+  }).observe(m, {attributes:true, attributeFilter:['class']});
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !m.classList.contains('hidden')) m.classList.add('hidden');
+  });
+  m.addEventListener('touchmove', function(e){
+    if(m.classList.contains('hidden')) return;
+    var p = m.children[1];
+    if(p && p.contains(e.target) && p.scrollHeight > p.clientHeight) return;
+    e.preventDefault();
+  }, {passive:false});
+  m.addEventListener('click', function(e){
+    var a = e.target.closest('a');
+    if(!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    m.classList.add('hidden');
+    var ir = function(){ if(window.__navMenu) return; window.__navMenu = true; window.location.assign(a.href); };
+    requestAnimationFrame(function(){ requestAnimationFrame(ir); });
+    setTimeout(ir, 120);
+  });
+})();
+</script><script>
+/* Si el menu de escritorio no cabe (ventana estrecha o zoom de solo
+   texto al 200 %), se pasa al menu movil: se oculta la lista y
+   aparece la hamburguesa. Cuando todo cabe, no cambia nada. */
+(function(){
+  var header = document.querySelector('header');
+  if(!header) return;
+  var nav = header.querySelector('nav');
+  if(!nav) return;
+  var logo = nav.firstElementChild && nav.firstElementChild.querySelector('a');
+  var menu = nav.lastElementChild;
+  var btn = document.getElementById('menu_btn');
+  if(!logo || !menu || !btn || menu === nav.firstElementChild) return;
+  var mq = window.matchMedia('(min-width: 1024px)');
+  var pendiente = false;
+  function ajustar(){
+    pendiente = false;
+    if(!mq.matches){
+      header.classList.remove('nav-compact');
+      return;
+    }
+    var estaba = header.classList.contains('nav-compact');
+    if(estaba) header.classList.remove('nav-compact');
+    var noCabe = nav.scrollWidth > nav.clientWidth + 1;
+    if(noCabe){
+      header.classList.add('nav-compact');
+      if(!estaba && menu.contains(document.activeElement)) btn.focus();
+    }
+  }
+  function programar(){
+    if(pendiente) return;
+    pendiente = true;
+    setTimeout(ajustar, 30);
+  }
+  window.addEventListener('resize', programar);
+  if(mq.addEventListener) mq.addEventListener('change', programar);
+  else if(mq.addListener) mq.addListener(programar);
+  if(window.ResizeObserver) new ResizeObserver(programar).observe(logo);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(programar);
+  programar();
+})();
+</script></body></html>
