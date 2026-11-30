@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap');
+
 /* Hover de enlaces: engrosa el trazo sin alterar el ancho del texto.
    Cambiar font-weight en hover ensancha la letra y desplaza el texto
    vecino (el menu "temblaba" al pasar el raton); el contorno no ocupa
@@ -333,4 +335,23 @@ footer a {
     .sm\:hidden {
         display: none;
     }
+}
+
+/* Iconos Material Symbols: asegurar renderizado completo sin recortes.
+   Iconos compuestos (accessibility_new, mobile_off, layers_clear)
+   necesitaban variación de fuente y ancho mínimo para no verse truncados. */
+.material-symbols-outlined {
+    font-variation-settings: 'opsz' 24, 'wght' 400, 'FILL' 0, 'GRAD' 0;
+    font-feature-settings: 'liga';
+    display: inline-block;
+    min-width: 1em;
+    min-height: 1em;
+    vertical-align: middle;
+}
+
+/* Fuente para la firma Paco-C en títulos: Caveat (Google Fonts).
+   Se usa en lugar de Segoe Script para que se vea igual en PC y móvil. */
+.font-paco-c {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
 }
