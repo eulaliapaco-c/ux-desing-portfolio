@@ -34,12 +34,12 @@ header nav a.font-semibold {
     transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 #contactForm #consentimiento:hover {
-    border-color: #804E73;
+    border-color: #653e5b;
     box-shadow: 0 0 0 3px rgba(128, 78, 115, 0.12);
 }
 #contactForm #consentimiento:checked {
-    background-color: #804E73;
-    border-color: #804E73;
+    background-color: #653e5b;
+    border-color: #653e5b;
 }
 #contactForm #consentimiento:checked:hover {
     background-color: #6E4263;
@@ -355,6 +355,49 @@ footer a {
     font-family: 'Caveat', cursive;
     font-weight: 700;
     font-size: 1.3em;
+}
+
+/* Etiquetas de la tarjeta "Rediseño de portfolio Paco-C" en Proyectos UX:
+   en móvil se alinean a la izquierda y se ocultan las barras para que no queden colgando. */
+@media (max-width: 767.98px) {
+    .etiquetas-ux-izq {
+        justify-content: flex-start;
+        column-gap: 0.75rem;
+    }
+    .etiquetas-ux-izq .separador-etiqueta {
+        display: none;
+    }
+}
+
+/* Imagen principal de Fragmentos del paisaje inerte:
+   en móvil se gira 90° la imagen original para verla en vertical y más grande,
+   sin fragmentarla ni recortarla. En escritorio se mantiene la panorámica completa. */
+.img-panorama-escritorio { display: none; }
+.img-rotada-movil {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 803 / 2000;
+    overflow: hidden;
+    border-radius: 8px;
+}
+.img-rotada-movil img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 249%;
+    height: auto;
+    max-width: none;
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+@media (min-width: 768px) {
+    .img-panorama-escritorio { display: block; }
+    .img-rotada-movil { display: none; }
+}
+
+/* Utilidad hover:bg-primary/5 no incluida en el Tailwind compilado.
+   Tinte de hover al 5 % para que el botón "Ver obra artística" mantenga AAA sobre fondo beige. */
+.hover\:bg-primary\/5:hover {
+    background-color: rgba(101, 62, 91, 0.05);
 }
 
 /* Utilidad sm:text-sm (14 px) no incluida en el Tailwind compilado.
