@@ -6,6 +6,32 @@
    sitio nuevo, asi que nada se mueve. */
 .hover-engrosar:hover { -webkit-text-stroke: 0.6px currentcolor; }
 
+/* Texto de los botones: 18 px en movil y 16 px en escritorio.
+   En pantallas >= 768 px la letra baja a 16 px para no pesar mas de lo
+   necesario; el interlineado de text-lg se mantiene y el boton no cambia
+   de alto. */
+.btn-texto { font-size: 1.125rem; }
+@media (min-width: 768px) {
+    .btn-texto { font-size: 1rem; }
+}
+
+/* Botones dentro de las tarjetas (Ver caso de estudio / Ver obra).
+   En movil recuperan el tamano de antes (14 px) y reducen el relleno
+   lateral para que el texto quede en una sola linea. En escritorio
+   mantienen 16 px y el relleno original de 40 px. */
+.btn-tarjeta {
+    font-size: 0.875rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+@media (min-width: 768px) {
+    .btn-tarjeta {
+        font-size: 1rem;
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+    }
+}
+
 /* Menu estable: el enlace de la pagina actual se marca SIN cambiar el peso
    de la letra ni anadir bordes que ocupen sitio. Con font-semibold, ese
    texto medía hasta 10 px de mas, y como el menu va alineado a la derecha,
@@ -394,10 +420,12 @@ footer a {
     .img-rotada-movil { display: none; }
 }
 
-/* Utilidad hover:bg-primary/5 no incluida en el Tailwind compilado.
-   Tinte de hover al 5 % para que el botón "Ver obra artística" mantenga AAA sobre fondo beige. */
-.hover\:bg-primary\/5:hover {
-    background-color: rgba(101, 62, 91, 0.05);
+
+
+/* Utilidad hover:bg-primary/20 no incluida en el Tailwind compilado.
+   Hover más visible del botón "Ver obra artística" sobre fondo beige (5,66:1, AA). */
+.hover\:bg-primary\/20:hover {
+    background-color: rgba(101, 62, 91, 0.2);
 }
 
 /* Utilidad sm:text-sm (14 px) no incluida en el Tailwind compilado.
