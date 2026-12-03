@@ -16,13 +16,13 @@
 }
 
 /* Botones dentro de las tarjetas (Ver caso de estudio / Ver obra).
-   En movil recuperan el tamano de antes (14 px) y reducen el relleno
-   lateral para que el texto quede en una sola linea. En escritorio
-   mantienen 16 px y el relleno original de 40 px. */
+   El texto va a 16 px en todos los tamanos. En movil el relleno lateral
+   baja a 12 px para que quepa en una sola linea; en escritorio mantiene
+   el relleno original de 40 px. */
 .btn-tarjeta {
-    font-size: 0.875rem;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+    font-size: 1rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
 }
 @media (min-width: 768px) {
     .btn-tarjeta {
