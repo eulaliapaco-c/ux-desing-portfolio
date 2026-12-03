@@ -428,6 +428,14 @@ footer a {
     background-color: rgba(101, 62, 91, 0.2);
 }
 
+/* En pantallas tactiles no existe :hover. Al pulsar el boton se aplica
+   el mismo tinte, para que el cambio se vea tambien en movil. */
+@media (hover: none) {
+    .hover\:bg-primary\/20:active {
+        background-color: rgba(101, 62, 91, 0.2);
+    }
+}
+
 /* Utilidad sm:text-sm (14 px) no incluida en el Tailwind compilado.
    Se usa en la etiqueta superior de 404 para 12 px en móvil y 14 px en escritorio. */
 @media (min-width: 640px) {
